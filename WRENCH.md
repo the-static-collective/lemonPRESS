@@ -23,7 +23,7 @@ LEAVE A USABLE DIFFERENCE
   ↓
 RECEIPT
   ↓
-RETURN / MUTATE / HOLD
+CIRCULATE / RETURN / MUTATE
 ```
 
 ## Mandatory receipt
@@ -55,7 +55,7 @@ KEEP
 CUT
 MUTATE
 MOVE
-HOLD
+DEFER
 ADD
 RENDER
 REFUSE
@@ -81,7 +81,7 @@ What remains unresolved?
 
 ### STOP
 
-Why did this arm stop here instead of pretending the work was complete?
+Why did this arm stop here? If a genuine constraint prevents progress, name the specific constraint and continue on available surfaces. Deferral does not establish a standing release restriction.
 
 ## Octopus law
 
