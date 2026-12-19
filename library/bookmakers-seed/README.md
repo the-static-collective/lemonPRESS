@@ -7,7 +7,7 @@ Open [index.html](index.html) after downloading it as a file. No server, install
 - CARPentry: edit a manuscript, byline and visual direction; preview, export an HTML edition, or export a metaCARP-compatible score array.
 - Johnny CARPseed: download a clean standalone workshop HTML file, reset to its example, with no entered manuscript or byline. Open that file offline. Keep your own manuscript separately.
 
-Prices $1/$7/$21 are illustrative; all downloads are free in the prototype. No payment link, real sale, telemetry, accounts, hidden storage, authorization or publication. No held book source was included. Public release and reuse license for the workshop require owner disposition; creator-owned manuscripts remain separate. The visual cue is a text instruction, not an image.
+All downloads remain free. Optional provider links are now available in the owner-confirmed support configuration. No real sale, telemetry, accounts, hidden storage, authorization or publication. No held book source was included. Public release and reuse license for the workshop require owner disposition; creator-owned manuscripts remain separate. The visual cue is a text instruction, not an image.
 
 ## Source and evidence
 - Library register: main library/README.md, observed blob 46e5b820964f8380186fd49ce7b7094ae58d238e.
@@ -17,6 +17,14 @@ Prices $1/$7/$21 are illustrative; all downloads are free in the prototype. No p
 - LIFEBOAT / CIRCULATION inspired clean portable copies; neither recovery runtime nor a Git bundle is embedded. Historical Palace snapshot deep-root-20261124-v3 returned no scoped library search rows; current owner-local reads used instead. No completeness implied.
 
 ## Acceptance still due
-Download index.html; disconnect network; open in browser; keep book; edit and preview a unique title/body; download book and score; download clean workshop; open it and confirm neither unique title nor entered manuscript/byline appears; create another book. Compare against ordinary text-to-HTML and ZIP handoff. Connect only a verified owner-selected checkout link after approval; review live library path and actual publication rights before rollout.
+Download index.html; disconnect network; open in browser; keep book; edit and preview a unique title/body; download book and score; download clean workshop; open it and confirm neither unique title nor entered manuscript/byline appears; create another book. Compare against ordinary text-to-HTML and ZIP handoff. Verify the actual recipient externally, account eligibility for commercial activity, and the live library path and publication rights before rollout. Optional support is not checkout or settlement.
 
 Return: owner=lemonPRESS; disposition=adapted score contract + new small remainder; result=prototype commit above; method=connector-assisted + isolated V8 tests; admission:none. No new repository, infrastructure, deployment, or background runner.
+
+## CARPseed 002 — Invisible Store support graft
+- Owner approved reusing the existing HUMKIN destinations for optional creative support on December 19, 2026. No Jubilee charitable funds or charitable receipt lane is involved.
+- Donor: HUMKIN commit 4b632cc3cd7f612a844a3a662d55cc9b5f81d130, support-doors.json blob 760c48d8674cdf028d2ab5941c212530e53228f9; support-logic.mjs blob 48b86e84bfedadcf8fe091b8e08f6574c898433d. Adapted the exact-provider allowlist and owner self-attestation; did not claim signed registry or recipient verification.
+- Owner-local configuration: embedded carpseed.support/v1 manifest, with independently named recipient and purpose, disabled or owner_confirmed mode, explicit approval and exact HTTPS provider profile/QR links. No amount parameters, queries, fragments, credentials, lookalike hosts, duplicate providers or implicit payment. Provider handles any payment; visitor verifies recipient and chooses amount externally.
+- Descendants: book/score exports do not embed payment links; clean workshop export empties the support manifest and rendered links as well as private inputs. Independent workshops start with support disabled. An owner can configure their own manifest explicitly; no automatic recipient inheritance.
+- Result: cc19779e171fe6d70213adbf5500544cd0db420a (HTML blob de259fab8842e35c56eca32d37e55a6312488e58). 18 precommit checks and 11 committed-readback checks passed in isolated V8, including exact URL rejection, disabled state, mock DOM rendering and intercepted workshop export. Actual browser/offline download, provider recipient identity, provider account permissions, successful settlement and public deployment were not tested. No automatic CI, checkout, deployment or merge requested.
+- Return: owner=lemonPRESS; disposition=adapted HUMKIN door contract; next=actual mobile/offline browser acceptance and owner/provider verification; admission:none.
