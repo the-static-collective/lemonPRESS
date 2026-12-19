@@ -45,7 +45,7 @@ No branch becomes the source merely because it is convenient.
 
 > **The source stays where it was. The reader does not.**
 
-Publication is an admitted crossing, not an automatic consequence of drafting.
+Circulation is the default. Advance authorized editions toward publication as they become available. Admission and verification record the actual crossing. A missing source or an old pause carries no independent release restriction.
 
 A physical edition may differ materially from a crawler edition.
 A crawler edition may be encountered out of order.
@@ -64,6 +64,6 @@ The physical arm begins as an approved 6 × 9 print proof; **proof is not public
 
 ## Little Free Library intake
 
-The recovered book shelf is registered under [`library/`](library/README.md). Registration gives a work a house address without automatically publishing its private source body.
+The recovered book shelf is registered under [`library/`](library/README.md). Registration gives a work a house address and begins its path to circulation. Source availability and public edition availability are recorded separately.
 
 See [`library/catalog.yaml`](library/catalog.yaml) for the current machine-readable register.
