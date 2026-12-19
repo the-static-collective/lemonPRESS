@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DWELLING — Local reader</title>
+<style>
+*{box-sizing:border-box}body{background:#1a1c20;color:#f5ead5;font:18px Georgia,serif;margin:0}main{max-width:760px;margin:auto;padding:20px}header,small,details{font:14px system-ui;color:#c5b7a5}figure{margin:1em 0;border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,#303b48,#7a624a)}img{width:100%;height:100%;object-fit:cover;animation:breathe 24s ease-in-out infinite alternate;transition:filter 2s,object-position 2s}img:not([src]){visibility:hidden}@keyframes breathe{to{transform:scale(1.05)}}@media(prefers-reduced-motion:reduce){img{animation:none;transition:none}}#line{min-height:110px;font-size:clamp(24px,5vw,38px);white-space:pre-wrap}nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0}button,input{font:inherit}button{padding:12px;background:#383630;border:1px solid #827363;border-radius:8px;color:inherit}button:disabled{opacity:.45}audio{width:100%}details label{display:block;margin:12px 0}input[type=file]{display:block;width:100%;font-size:14px}
+</style><main><header>DWELLING / LOCAL EDITION</header>
+<details open><summary>Open an edition (files stay on this device)</summary>
+<label>Recording<input id="source" type="file" accept="audio/*"></label>
+<label>Structure JSON<input id="score" type="file" accept=".json,application/json"></label>
+<label>Illustration (optional)<input id="art" type="file" accept="image/*"></label>
+<label>Manuscript (one page per line, optional)<input id="words" type="file" accept=".txt,text/plain"></label>
+</details><p id="status" role="status">Choose a recording and its structural score.</p><figure><img id="room" alt="Edition illustration"></figure><div id="line" aria-live="polite"></div>
+<nav><button id="prev">Previous</button><small id="page"></small><button id="next">Next</button></nav>
+<audio id="audio" controls preload="metadata"></audio><p><label><input type="checkbox" id="follow"> Let music turn pages</label></p>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id), audio=$("audio");let pages=[],lines=[],i=0,sourceUrl,artUrl;
+function show(j){i=Math.max(0,Math.min(pages.length-1,j));const p=pages[i];$("line").textContent=p?(lines[i]??""):"";$("page").textContent=p?(i+1)+" / "+pages.length:"No score";$("prev").disabled=!p||i===0;$("next").disabled=!p||i===pages.length-1;if(p){$("room").style.objectPosition="50% "+(35+30*Math.sin(i/5))+"%";$("room").style.filter="brightness("+Math.max(.8,Math.min(1.12,1+(p.rms+12)/25))+")";}}
+function sync(){if(!$("follow").checked)return;let j=pages.findIndex(p=>audio.currentTime>=p.start&&audio.currentTime<p.end);if(j<0&&pages.length&&audio.currentTime>=pages.at(-1).end)j=pages.length-1;if(j>=0&&j!==i)show(j)}
+$("prev").onclick=()=>{$("follow").checked=false;show(i-1)};$("next").onclick=()=>{$("follow").checked=false;show(i+1)};audio.addEventListener("timeupdate",sync);$("follow").onchange=sync;
+$("source").onchange=e=>{const f=e.target.files[0];if(!f)return;if(sourceUrl)URL.revokeObjectURL(sourceUrl);sourceUrl=URL.createObjectURL(f);audio.src=sourceUrl;};
+$("art").onchange=e=>{const f=e.target.files[0];if(!f)return;if(artUrl)URL.revokeObjectURL(artUrl);artUrl=URL.createObjectURL(f);$("room").src=artUrl;};
+$("words").onchange=async e=>{const f=e.target.files[0];if(f){lines=(await f.text()).replace(/\r/g,"").split("\n");show(i)}};
+$("score").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const s=JSON.parse(await f.text());if(!Array.isArray(s.pages)||!s.pages.length||s.pages.length>10000||!s.pages.every((p,k)=>Number.isFinite(p.start)&&Number.isFinite(p.end)&&Number.isFinite(p.rms)&&p.end>p.start&&p.start>=0&&(k===0?p.start===0:Math.abs(p.start-s.pages[k-1].end)<.01)))throw Error("Invalid page map");pages=s.pages;show(0);sync();$("status").textContent="Score loaded. Select its matching audio; source identity is not checked by this reader."}catch(err){$("status").textContent=err.message}};
+show(0);
+</script></html>
