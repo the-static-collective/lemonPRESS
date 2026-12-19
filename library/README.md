@@ -6,14 +6,14 @@ This directory is the lemonPRESS house register for book-shaped objects recovere
 
 **REGISTRATION != PUBLICATION**
 
-The private source shelf stays private unless a work is deliberately released. A record here gives the work a durable lemonPRESS address without copying private manuscripts, witness material, Google Drive IDs, private links, unpublished art, or other held source bodies into this public repository.
+Circulation is the default for the library. A record here gives a work a durable lemonPRESS address and starts its path toward an accessible edition. Continue authorized release work as sources are recovered. Private manuscripts, witness material, private links, credentials, and other sensitive source material remain separate from publishable editions.
 
 **SOURCE != PROJECTION**  
 **ARCHIVE != BOOK**  
 **COPY != NEW OCCURRENCE**  
 **DESCENDANT != ANCESTOR**
 
-A title may be registered while its source body remains held elsewhere.
+A title may be registered before its source body is recovered or linked. Source availability and identity questions are production conditions. They carry no release restriction by themselves.
 
 ## States
 
@@ -28,10 +28,12 @@ A title may be registered while its source body remains held elsewhere.
 
 ## Release states
 
-- `held` — registered in the house; source body remains private/unreleased.
-- `production-active` — a public lemonPRESS production lane already exists.
-- `candidate` — may later cross into physical/digital/crawler/archive production.
-- `unresolved` — identity or autonomy still needs source archaeology.
+- `circulation-pending` — default for a registered work whose accessible edition has yet to be verified. Recover, prepare, and circulate the authorized edition as soon as possible.
+- `production-active` — a lemonPRESS production lane already exists. Verify actual reader availability separately.
+
+An `identity_status: unresolved` records an open title or source identity question. The shelf status and notes describe the work's development. Neither creates an active release restriction.
+
+A current hold must originate in an explicit, specific, still-current instruction. There are no active holds in this register. Clear inherited/default holds and resume authorized work. Do not obtain a redundant release decision or treat an old pause as a continuing restriction. If a genuine technical, privacy, or rights constraint prevents a particular edition from circulating, identify that constraint and work on the available release surfaces.
 
 The canonical machine-readable register is [catalog.yaml](catalog.yaml).
 
